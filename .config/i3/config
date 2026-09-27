@@ -48,6 +48,7 @@ for_window [class="Pavucontrol"]   floating enable
 
 # ── Autostart ───────────────────────────────────────────────────────────
 exec --no-startup-id xrdb -merge ~/.Xresources
+exec --no-startup-id ~/.local/bin/display-setup
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork --color=000000
@@ -65,6 +66,7 @@ bindsym $mod+Tab          exec --no-startup-id rofi -show window
 bindsym $mod+b            exec $browser
 bindsym $mod+Shift+b      exec $devbrowser
 bindsym $mod+c            exec $editor
+bindsym $mod+p            exec --no-startup-id ~/.local/bin/display-setup
 
 # Screenshots: region → clipboard, full screen → ~/Pictures/Screenshots
 bindsym Print             exec --no-startup-id maim -s -u | xclip -selection clipboard -t image/png

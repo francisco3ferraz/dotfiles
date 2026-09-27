@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# display-setup: run every connected output at its highest resolution, then the
+# highest refresh rate at that resolution. The laptop panel (eDP) goes first and
+# the others are placed left-to-right after it. The fastest output is primary,
+# since X11 apps and the compositor pace their frames to the primary display.
+set -euo pipefail
+
+query=$(xrandr --query)
+
+mapfile -t connected < <(awk '/ connected/{print $1}' <<<"$query")
+ordered=()
+for o in "${connected[@]}"; do
+    if [[ $o == eDP* ]]; then ordered=("$o" "${ordered[@]}"); else ordered+=("$o"); fi
+done
+
+best_mode() {
+    awk -v out="$1" '
+        $1 == out            { inside = 1; next }
+        /^[^ \t]/            { inside = 0 }
+        inside && $1 ~ /^[0-9]+x[0-9]+$/ {
+            split($1, d, "x"); px = d[1] * d[2]
+            for (i = 2; i <= NF; i++) {
+                r = $i; gsub(/[*+]/, "", r)
+                if (r == "") continue
+                if (px > bpx || (px == bpx && r + 0 > br + 0)) { bpx = px; bm = $1; br = r }
+            }
+        }
+        END { print bm, br }' <<<"$query"
+}
+
+args=()
+prev=""
+primary=""
+fastest=0
+for o in "${ordered[@]}"; do
+    read -r mode rate < <(best_mode "$o")
+    args+=(--output "$o" --mode "$mode" --rate "$rate")
+    if awk -v r="$rate" -v f="$fastest" 'BEGIN { exit !(r > f) }'; then
+        fastest=$rate; primary=$o
+    fi
+    if [[ -z $prev ]]; then
+        args+=(--pos 0x0)
+    else
+        args+=(--right-of "$prev")
+    fi
+    prev=$o
+done
+
+for o in $(awk '/ disconnected/{print $1}' <<<"$query"); do
+    args+=(--output "$o" --off)
+done
+
+xrandr "${args[@]}" --output "$primary" --primary
+
+# Wallpaper has to be redrawn after the screen geometry changes
+[[ -e ~/Pictures/wallpapers/current ]] && feh --no-fehbg --bg-fill ~/Pictures/wallpapers/current
