@@ -1,0 +1,17 @@
+configuration {
+    modi:               "drun,run,window";
+    show-icons:         true;
+    icon-theme:         "Papirus-Dark";
+    font:               "JetBrainsMono Nerd Font 9";
+    terminal:           "kitty";
+    drun-display-format: "{name}";
+    display-drun:       "apps";
+    display-run:        "run";
+    display-window:     "windows";
+    matching:           "fuzzy";
+    sort:               true;
+    sorting-method:     "fzf";
+    disable-history:    false;
+}
+
+@theme "~/.config/rofi/kanagawa.rasi"
