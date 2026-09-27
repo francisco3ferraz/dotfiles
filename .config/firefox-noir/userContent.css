@@ -1,0 +1,15 @@
+/* Noir — black new tab / home page. Websites themselves are left alone. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color:           #000000 !important;
+    --newtab-background-color-secondary: #0A0A0A !important;
+    --newtab-background-card:            #0A0A0A !important;
+    --newtab-text-primary-color:         #D4D4D4 !important;
+    --newtab-text-secondary-color:       #8A8A8A !important;
+    --newtab-border-color:               #1F1F1F !important;
+    --newtab-element-hover-color:        #141414 !important;
+    --newtab-element-active-color:       #1F1F1F !important;
+    --newtab-wordmark-color:             #F5F5F5 !important;
+    background-color: #000000 !important;
+  }
+}

@@ -1,0 +1,88 @@
+/* Noir — black browser chrome with white tones.
+ * Linked into the Firefox and Firefox Developer Edition profiles.
+ * Variable names match Firefox 156; themes set many of them inline on :root,
+ * hence !important. Needs toolkit.legacyUserProfileCustomizations.stylesheets (see user.js). */
+
+:root {
+  --noir-black:    #000000;
+  --noir-surface:  #0A0A0A;
+  --noir-surface2: #141414;
+  --noir-border:   #1F1F1F;
+  --noir-border2:  #2A2A2A;
+  --noir-muted:    #6A6A6A;
+  --noir-dim:      #8A8A8A;
+  --noir-fg:       #D4D4D4;
+  --noir-white:    #F5F5F5;
+
+  /* Tab strip + toolbars */
+  --lwt-accent-color:                  var(--noir-black) !important;
+  --lwt-accent-color-inactive:         var(--noir-black) !important;
+  --lwt-text-color:                    var(--noir-fg) !important;
+  --toolbox-background-color:          var(--noir-black) !important;
+  --toolbox-background-color-inactive: var(--noir-black) !important;
+  --toolbox-text-color:                var(--noir-fg) !important;
+  --toolbox-text-color-inactive:       var(--noir-dim) !important;
+  --toolbar-background-color:          var(--noir-black) !important;
+  --toolbar-text-color:                var(--noir-fg) !important;
+  --toolbarseparator-color:            var(--noir-border) !important;
+  --tabs-navbar-separator-color:       transparent !important;
+  --chrome-content-separator-color:    var(--noir-border) !important;
+  --toolbarbutton-background-color-hover:  var(--noir-surface2) !important;
+  --toolbarbutton-background-color-active: var(--noir-border2) !important;
+  --focus-outline-color:               var(--noir-dim) !important;
+
+  /* Tabs */
+  --tab-background-color-selected: var(--noir-surface2) !important;
+  --tab-selected-textcolor:        var(--noir-white) !important;
+  --tab-background-color-hover:    var(--noir-surface) !important;
+  --tab-text-color:                var(--noir-dim) !important;
+  --lwt-tab-line-color:            transparent !important;
+  --tab-loading-fill:              var(--noir-white) !important;
+
+  /* URL bar + its dropdown */
+  --toolbar-field-background-color:       var(--noir-surface) !important;
+  --toolbar-field-background-color-focus: var(--noir-surface) !important;
+  --toolbar-field-text-color:             var(--noir-fg) !important;
+  --toolbar-field-text-color-focus:       var(--noir-white) !important;
+  --toolbar-field-border-color:           var(--noir-border) !important;
+  --toolbar-field-border-color-focus:     var(--noir-border2) !important;
+  --urlbar-box-background-color:          var(--noir-surface2) !important;
+  --urlbar-box-background-color-hover:    var(--noir-border) !important;
+  --urlbar-box-text-color:                var(--noir-fg) !important;
+  --urlbarview-background-color-selected: var(--noir-border2) !important;
+  --urlbarview-text-color-selected:       var(--noir-white) !important;
+  --urlbarview-background-color-hover:    var(--noir-surface2) !important;
+  --urlbarview-separator-color:           var(--noir-border) !important;
+
+  /* Menus, panels, popups */
+  --panel-background-color: var(--noir-surface) !important;
+  --panel-text-color:       var(--noir-fg) !important;
+  --panel-border-color:     var(--noir-border) !important;
+  --panel-separator-color:  var(--noir-border) !important;
+  --background-color-box:   var(--noir-surface) !important;
+  --background-color-canvas: var(--noir-black) !important;
+  --menu-background-color:  var(--noir-surface) !important;
+  --menu-text-color:        var(--noir-fg) !important;
+  --menu-border-color:      var(--noir-border) !important;
+
+  /* Sidebar + blank content area (no white flash while pages load) */
+  --sidebar-background-color: var(--noir-black) !important;
+  --sidebar-text-color:       var(--noir-fg) !important;
+  --sidebar-border-color:     var(--noir-border) !important;
+  --tabpanel-background-color: var(--noir-black) !important;
+}
+
+/* Some parts paint their own background instead of reading the variables */
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--noir-black) !important;
+  background-image: none !important;
+  border-color: var(--noir-border) !important;
+}
+
+#urlbar-background {
+  background-color: var(--noir-surface) !important;
+  border-color: var(--noir-border) !important;
+}
