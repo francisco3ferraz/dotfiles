@@ -13,6 +13,14 @@ for o in "${connected[@]}"; do
     if [[ $o == eDP* ]]; then ordered=("$o" "${ordered[@]}"); else ordered+=("$o"); fi
 done
 
+# Lid closed with an external display attached: turn the laptop panel off
+lid_closed() { grep -qs closed /proc/acpi/button/lid/*/state; }
+off=()
+if (( ${#ordered[@]} > 1 )) && [[ ${ordered[0]} == eDP* ]] && lid_closed; then
+    off+=("${ordered[0]}")
+    ordered=("${ordered[@]:1}")
+fi
+
 best_mode() {
     awk -v out="$1" '
         $1 == out            { inside = 1; next }
@@ -47,6 +55,9 @@ for o in "${ordered[@]}"; do
 done
 
 for o in $(awk '/ disconnected/{print $1}' <<<"$query"); do
+    args+=(--output "$o" --off)
+done
+for o in "${off[@]}"; do
     args+=(--output "$o" --off)
 done
 

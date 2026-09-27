@@ -67,6 +67,7 @@ bindsym $mod+b            exec $browser
 bindsym $mod+Shift+b      exec $devbrowser
 bindsym $mod+c            exec $editor
 bindsym $mod+p            exec --no-startup-id ~/.local/bin/display-setup
+bindsym $mod+Shift+a      exec --no-startup-id pavucontrol
 
 # Screenshots: region → clipboard, full screen → ~/Pictures/Screenshots
 bindsym Print             exec --no-startup-id maim -s -u | xclip -selection clipboard -t image/png

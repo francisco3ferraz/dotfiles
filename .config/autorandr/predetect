@@ -1,0 +1,4 @@
+#!/bin/sh
+# autorandr runs this on every hotplug, lid and resume event (see autorandr.service).
+# No profiles needed: display-setup always picks the best mode for whatever is connected.
+exec "$HOME/.local/bin/display-setup"
