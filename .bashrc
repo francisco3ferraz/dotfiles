@@ -24,4 +24,5 @@ alias grep='grep --color=auto'
 # Dotfiles: bare repo in ~/.dotfiles, work tree is $HOME
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
+command -v mise >/dev/null && eval "$(mise activate bash)"
 command -v starship >/dev/null && eval "$(starship init bash)"
