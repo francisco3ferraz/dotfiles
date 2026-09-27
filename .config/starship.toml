@@ -1,4 +1,4 @@
-# starship — Kanagawa Dragon, minimal two-line prompt
+# starship — Noir, minimal two-line prompt
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
@@ -7,64 +7,64 @@ $directory$git_branch$git_state$git_status$python$nodejs$rust$golang$java$c$dock
 $character"""
 
 [directory]
-style = "bold #8BA4B0"
+style = "bold #F5F5F5"
 truncation_length = 3
 truncate_to_repo = true
 read_only = " ro"
 
 [git_branch]
 symbol = " "
-style = "#A292A3"
+style = "#8A8A8A"
 format = "[$symbol$branch]($style) "
 
 [git_state]
-style = "#B6927B"
+style = "#D9C28F"
 
 [git_status]
-style = "#C4B28A"
+style = "#D9C28F"
 format = "([$all_status$ahead_behind]($style) )"
 
 [cmd_duration]
 min_time = 2000
-style = "#625E5A"
+style = "#505050"
 format = "[$duration]($style) "
 
 [character]
-success_symbol = "[❯](#87A987)"
-error_symbol = "[❯](#C4746E)"
-vimcmd_symbol = "[❮](#8BA4B0)"
+success_symbol = "[❯](#F5F5F5)"
+error_symbol = "[❯](#D47766)"
+vimcmd_symbol = "[❮](#F5F5F5)"
 
 [python]
 symbol = "py "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version( \\($virtualenv\\))]($style) "
 
 [nodejs]
 symbol = "node "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version]($style) "
 
 [rust]
 symbol = "rs "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version]($style) "
 
 [golang]
 symbol = "go "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version]($style) "
 
 [java]
 symbol = "java "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version]($style) "
 
 [c]
 symbol = "c "
-style = "#8EA4A2"
+style = "#8A8A8A"
 format = "[$symbol$version]($style) "
 
 [docker_context]
 symbol = "docker "
-style = "#8BA4B0"
+style = "#8A8A8A"
 format = "[$symbol$context]($style) "

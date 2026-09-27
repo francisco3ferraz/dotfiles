@@ -1,12 +1,12 @@
-/* Kanagawa Dragon */
+/* Noir */
 * {
-    bg:        #181616;
-    bg-alt:    #282727;
-    border-c:  #393836;
-    fg:        #C5C9C5;
-    fg-dim:    #625E5A;
-    accent:    #8BA4B0;
-    sel:       #393836;
+    bg:        #000000;
+    bg-alt:    #0A0A0A;
+    border-c:  #2A2A2A;
+    fg:        #D4D4D4;
+    fg-dim:    #505050;
+    accent:    #FFFFFF;
+    sel:       #F5F5F5;
 
     background-color: transparent;
     text-color:       @fg;
@@ -58,7 +58,7 @@ element {
 
 element normal.normal,
 element alternate.normal { background-color: transparent; text-color: @fg; }
-element selected.normal  { background-color: @sel;        text-color: @fg; }
+element selected.normal  { background-color: @sel;        text-color: #000000; }
 element normal.active,
 element alternate.active { text-color: @accent; }
 element normal.urgent,

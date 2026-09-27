@@ -1,10 +1,9 @@
 // Zed settings — https://zed.dev/docs/configuring-zed
 {
-  "auto_install_extensions": { "kanagawa-themes": true },
   "theme": {
     "mode": "dark",
-    "light": "Kanagawa Lotus",
-    "dark": "Kanagawa Dragon"
+    "light": "One Light",
+    "dark": "Noir"
   },
 
   "ui_font_family": "JetBrains Mono",

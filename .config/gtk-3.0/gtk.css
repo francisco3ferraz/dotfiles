@@ -1,0 +1,10 @@
+/* Noir: black overrides for Adwaita-dark */
+@define-color theme_bg_color #000000;
+@define-color theme_base_color #000000;
+@define-color theme_fg_color #D4D4D4;
+@define-color theme_text_color #D4D4D4;
+@define-color theme_selected_bg_color #F5F5F5;
+@define-color theme_selected_fg_color #000000;
+@define-color insensitive_bg_color #0A0A0A;
+@define-color borders #1F1F1F;
+@define-color unfocused_borders #141414;

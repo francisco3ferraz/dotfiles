@@ -14,4 +14,4 @@ configuration {
     disable-history:    false;
 }
 
-@theme "~/.config/rofi/kanagawa.rasi"
+@theme "~/.config/rofi/noir.rasi"

@@ -1,4 +1,4 @@
-# dunst — Kanagawa Dragon
+# dunst — Noir
 [global]
     monitor = 0
     follow = mouse
@@ -11,13 +11,13 @@
 
     progress_bar = true
     progress_bar_corner_radius = 4
-    highlight = "#8BA4B0"
+    highlight = "#F5F5F5"
 
     padding = 8
     horizontal_padding = 10
     text_icon_padding = 8
     frame_width = 1
-    frame_color = "#393836"
+    frame_color = "#2A2A2A"
     separator_color = frame
     corner_radius = 6
 
@@ -49,18 +49,18 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#181616"
-    foreground = "#625E5A"
+    background = "#000000"
+    foreground = "#6A6A6A"
     timeout = 4
 
 [urgency_normal]
-    background = "#181616"
-    foreground = "#C5C9C5"
+    background = "#000000"
+    foreground = "#D4D4D4"
     timeout = 6
 
 [urgency_critical]
-    background = "#181616"
-    foreground = "#C5C9C5"
-    frame_color = "#C4746E"
-    highlight = "#C4746E"
+    background = "#000000"
+    foreground = "#D4D4D4"
+    frame_color = "#D47766"
+    highlight = "#D47766"
     timeout = 0

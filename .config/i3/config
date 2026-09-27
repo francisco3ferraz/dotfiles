@@ -1,4 +1,4 @@
-# i3 config — Kanagawa Dragon
+# i3 config — Noir (black + white)
 # Reference: https://i3wm.org/docs/userguide.html
 
 set $mod Mod4
@@ -9,31 +9,29 @@ set $editor zeditor
 
 font pango:JetBrainsMono Nerd Font 9
 
-# ── Palette (Kanagawa Dragon) ─────────────────────────────────────────────
-set $ink0     #0D0C0C
-set $ink1     #181616
-set $ink2     #282727
-set $ink3     #393836
-set $wave2    #2D4F67
-set $fg       #C5C9C5
-set $fgdim    #A6A69C
-set $gray     #625E5A
-set $blue     #658594
-set $spring   #8BA4B0
-set $red      #C4746E
-set $yellow   #C4B28A
+# ── Palette (Noir) ──────────────────────────────────────────────────────
+set $black    #000000
+set $surface  #0A0A0A
+set $surface2 #141414
+set $border   #1F1F1F
+set $muted    #505050
+set $dim      #8A8A8A
+set $fg       #D4D4D4
+set $white    #F5F5F5
+set $red      #D47766
+set $sand     #D9C28F
 
-# class                 border  bg      text    indicator child_border
-client.focused          $blue   $ink2   $fg     $spring   $blue
-client.focused_inactive $ink3   $ink1   $gray   $ink3     $ink3
-client.unfocused        $ink1   $ink1   $gray   $ink1     $ink1
-client.urgent           $red    $red    $fg     $red      $red
-client.placeholder      $ink1   $ink1   $gray   $ink1     $ink1
-client.background       $ink1
+# class                 border    bg        text    indicator child_border
+client.focused          $fg       $surface2 $white  $white    $fg
+client.focused_inactive $border   $black    $dim    $border   $border
+client.unfocused        $black    $black    $muted  $black    $black
+client.urgent           $red      $red      $black  $red      $red
+client.placeholder      $black    $black    $muted  $black    $black
+client.background       $black
 
 # ── Look ────────────────────────────────────────────────────────────────
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 1
+default_floating_border pixel 1
 hide_edge_borders smart
 gaps inner 4
 smart_gaps on
@@ -52,7 +50,7 @@ for_window [class="Pavucontrol"]   floating enable
 exec --no-startup-id xrdb -merge ~/.Xresources
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork --color=181616
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork --color=000000
 exec --no-startup-id picom
 exec --no-startup-id dunst
 exec --no-startup-id redshift
@@ -200,14 +198,14 @@ bar {
         font pango:JetBrainsMono Nerd Font 9
 
         colors {
-                background $ink0
-                statusline $fgdim
-                separator  $ink3
-                #                  border  bg      text
-                focused_workspace  $ink3   $ink3   $fg
-                active_workspace   $ink2   $ink2   $fgdim
-                inactive_workspace $ink0   $ink0   $gray
-                urgent_workspace   $red    $red    $fg
-                binding_mode       $yellow $yellow $ink0
+                background $black
+                statusline $fg
+                separator  $border
+                #                  border    bg        text
+                focused_workspace  $white    $white    $black
+                active_workspace   $surface2 $surface2 $fg
+                inactive_workspace $black    $black    $muted
+                urgent_workspace   $red      $red      $black
+                binding_mode       $white    $white    $black
         }
 }
