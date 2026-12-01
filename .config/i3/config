@@ -5,7 +5,7 @@ set $mod Mod4
 set $term kitty
 set $browser firefox
 set $devbrowser firefox-developer-edition
-set $editor zeditor
+set $editor kitty -e vim
 
 font pango:JetBrainsMono Nerd Font 9
 
