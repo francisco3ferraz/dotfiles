@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Redshift
+Exec=redshift-gtk
+NoDisplay=true
