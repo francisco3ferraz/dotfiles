@@ -1,5 +1,5 @@
 /* Noir — black browser chrome with white tones.
- * Linked into the Firefox and Firefox Developer Edition profiles.
+ * Linked into the Firefox profile.
  * Variable names match Firefox 156; themes set many of them inline on :root,
  * hence !important. Needs toolkit.legacyUserProfileCustomizations.stylesheets (see user.js). */
 
