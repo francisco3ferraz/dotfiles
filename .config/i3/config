@@ -54,7 +54,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork --color=0
 exec --no-startup-id picom
 exec --no-startup-id dunst
 exec --no-startup-id redshift
-exec_always --no-startup-id feh --no-fehbg --bg-fill ~/Pictures/wallpapers/current
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/pictures/wallpapers/current
 
 # ── Launchers ───────────────────────────────────────────────────────────
 bindsym $mod+Return       exec $term
@@ -67,9 +67,9 @@ bindsym $mod+c            exec $editor
 bindsym $mod+p            exec --no-startup-id ~/.local/bin/display-setup
 bindsym $mod+Shift+a      exec --no-startup-id pavucontrol
 
-# Screenshots: region → clipboard, full screen → ~/Pictures/Screenshots
+# Screenshots: region → clipboard, full screen → ~/pictures/screenshots
 bindsym Print             exec --no-startup-id maim -s -u | xclip -selection clipboard -t image/png
-bindsym Shift+Print       exec --no-startup-id sh -c 'mkdir -p ~/Pictures/Screenshots && maim -u ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && notify-send "Screenshot saved"'
+bindsym Shift+Print       exec --no-startup-id sh -c 'mkdir -p ~/pictures/screenshots && maim -u ~/pictures/screenshots/$(date +%F_%H-%M-%S).png && notify-send "Screenshot saved"'
 
 # Notifications
 bindsym $mod+n            exec --no-startup-id dunstctl close

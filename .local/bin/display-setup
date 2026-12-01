@@ -64,4 +64,4 @@ done
 xrandr "${args[@]}" --output "$primary" --primary
 
 # Wallpaper has to be redrawn after the screen geometry changes
-[[ -e ~/Pictures/wallpapers/current ]] && feh --no-fehbg --bg-fill ~/Pictures/wallpapers/current
+[[ -e ~/pictures/wallpapers/current ]] && feh --no-fehbg --bg-fill ~/pictures/wallpapers/current
