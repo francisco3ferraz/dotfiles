@@ -1,0 +1,8 @@
+server_endpoint = "/run/user/1000/clipcat/grpc.sock"
+finder = "rofi"
+
+[rofi]
+line_length = 90
+menu_length = 12
+menu_prompt = "clipboard"
+extra_arguments = ["-theme-str", "window { width: 720px; }"]

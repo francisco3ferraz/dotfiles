@@ -1,0 +1,28 @@
+# Started by i3, which keeps it in the foreground
+daemonize = false
+max_history = 100
+# In memory, so the history is gone after logout and never reaches the disk
+history_file_path = "/run/user/1000/clipcat/history"
+synchronize_selection_with_clipboard = false
+
+[watcher]
+enable_clipboard = true
+# Only record real copies, not every highlighted text
+enable_primary = false
+# Firefox and password managers set this on copied passwords
+sensitive_mime_types = ["x-kde-passwordManagerHint"]
+
+[grpc]
+enable_http = false
+enable_local_socket = true
+local_socket = "/run/user/1000/clipcat/grpc.sock"
+
+[metrics]
+enable = false
+
+[desktop_notification]
+enable = false
+
+[log]
+emit_journald = true
+level = "WARN"

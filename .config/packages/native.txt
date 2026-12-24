@@ -8,6 +8,7 @@ blueman
 bluez
 bluez-utils
 brightnessctl
+clipcat
 dmenu
 docker
 docker-buildx
