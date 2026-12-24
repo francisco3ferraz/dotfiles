@@ -38,3 +38,4 @@ update() {
 
 command -v mise >/dev/null && eval "$(mise activate bash)"
 command -v starship >/dev/null && eval "$(starship init bash)"
+command -v fzf >/dev/null && eval "$(fzf --bash)"
