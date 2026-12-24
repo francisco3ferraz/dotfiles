@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# wifi-menu: pick a Wi-Fi network, opened by the network name in polybar.
+set -euo pipefail
+
+# A scan can take 5 seconds
+scanning=$(notify-send --print-id "Scanning for Wi-Fi networks")
+
+# One line per network, strongest access point first. SSID comes last because it may contain ":".
+mapfile -t networks < <(nmcli --escape no --get-values IN-USE,SIGNAL,SSID device wifi list |
+    sort -t: -k1,1r -k2,2nr |
+    awk '{ ssid = $0; sub(/^[^:]*:[^:]*:/, "", ssid) } ssid != "" && !seen[ssid]++')
+dunstctl close "$scanning"
+
+index=$(for network in "${networks[@]}"; do
+    IFS=: read -r in_use signal ssid <<<"$network"
+    [[ $in_use == '*' ]] && mark='󰄬' || mark=' '
+    printf '%s  %3d%%  %s\n' "$mark" "$signal" "$ssid"
+done | rofi -dmenu -i -no-custom -format i -theme ~/.config/rofi/dropdown.rasi -theme-str 'window { width: 320px; }')
+
+IFS=: read -r in_use _ ssid <<<"${networks[index]}"
+[[ $in_use == '*' ]] && exit
+
+if nmcli --escape no --get-values NAME connection show | grep -Fxq -- "$ssid"; then
+    nmcli connection up id "$ssid" || notify-send "Could not connect to $ssid"
+else
+    # New network: nmcli asks for the password in a terminal
+    kitty bash -c 'nmcli --ask device wifi connect "$1" || read -rp "Press Enter to close"' _ "$ssid"
+fi

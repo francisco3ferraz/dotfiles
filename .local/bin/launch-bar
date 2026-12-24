@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# launch-bar: (re)start polybar with one bar per active monitor.
+# display-setup runs this at login and whenever monitors change.
+set -euo pipefail
+
+if pkill -x polybar; then
+    while pgrep -x polybar >/dev/null; do sleep 0.1; done
+fi
+
+while IFS=: read -r monitor details; do
+    bar=main
+    [[ $details == *primary* ]] && bar=primary
+    MONITOR=$monitor setsid -f polybar "$bar" </dev/null &>/dev/null
+done < <(polybar --list-monitors)

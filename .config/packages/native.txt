@@ -70,6 +70,7 @@ pipewire-jack
 pipewire-pulse
 playerctl
 polkit-gnome
+polybar
 power-profiles-daemon
 redshift
 reflector

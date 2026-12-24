@@ -75,11 +75,10 @@ bindsym $mod+n            exec --no-startup-id dunstctl close
 bindsym $mod+Shift+n      exec --no-startup-id dunstctl history-pop
 
 # ── Media / hardware keys ───────────────────────────────────────────────
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume  exec --no-startup-id wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ && $refresh_i3status
-bindsym XF86AudioLowerVolume  exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && $refresh_i3status
-bindsym XF86AudioMute         exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute      exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && $refresh_i3status
+bindsym XF86AudioRaiseVolume  exec --no-startup-id wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume  exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute         exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute      exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 bindsym XF86AudioPlay         exec --no-startup-id playerctl play-pause
 bindsym XF86AudioNext         exec --no-startup-id playerctl next
 bindsym XF86AudioPrev         exec --no-startup-id playerctl previous
@@ -200,26 +199,3 @@ bindsym $mod+Escape  exec --no-startup-id i3lock --color=000000
 
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-
-# ── Bar ─────────────────────────────────────────────────────────────────
-bar {
-        status_command i3status
-        position top
-        tray_padding 2
-        padding 1px 4px
-        separator_symbol "  "
-        workspace_min_width 22
-        font pango:JetBrainsMono Nerd Font 9
-
-        colors {
-                background $black
-                statusline $fg
-                separator  $border
-                #                  border    bg        text
-                focused_workspace  $white    $white    $black
-                active_workspace   $surface2 $surface2 $fg
-                inactive_workspace $black    $black    $muted
-                urgent_workspace   $red      $red      $black
-                binding_mode       $white    $white    $black
-        }
-}

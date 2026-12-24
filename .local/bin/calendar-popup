@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# calendar-popup: last, this and next month with today highlighted, opened by the clock in polybar.
+set -euo pipefail
+
+# cal marks today with terminal colour codes; rofi needs Pango markup instead
+months=$(TERM=xterm cal --monday --three --color=always |
+    sed -E 's/\x1b\[7m/<span background="#F5F5F5" foreground="#000000">/g; s/\x1b\[(0|27)?m/<\/span>/g; s/\x1b\(B//g')
+
+# rofi sizes the box slightly too short for the text, so a blank last line keeps the sixth week visible
+rofi -markup -e "$months"$'\n ' -theme ~/.config/rofi/dropdown.rasi -theme-str 'window { width: 470px; }'

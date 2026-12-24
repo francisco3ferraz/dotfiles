@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# power-menu: opened by the power icon in polybar.
+set -euo pipefail
+
+choice=$(printf '%s\n' '󰌾  Lock' '󰜉  Restart' '󰐥  Shut down' |
+    rofi -dmenu -i -no-custom -theme ~/.config/rofi/dropdown.rasi -theme-str 'window { width: 200px; }')
+
+case $choice in
+    *Lock) i3lock --color=000000 ;;
+    *Restart) systemctl reboot ;;
+    *'Shut down') systemctl poweroff ;;
+esac

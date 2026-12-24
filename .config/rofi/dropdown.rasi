@@ -1,0 +1,13 @@
+/* Noir, as a small menu under the right end of the bar (22px tall) */
+@import "noir.rasi"
+
+window {
+    location: north east;
+    anchor:   north east;
+    x-offset: -4px;
+    y-offset: 26px;
+}
+
+mainbox { children: [ listview ]; }
+
+listview { fixed-height: false; }
