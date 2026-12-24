@@ -6,6 +6,10 @@
 [[ $- != *i* ]] && return
 
 export PATH="$HOME/.local/bin:$PATH:$HOME/.local/share/go/bin"
+export DOTNET_ROOT="$HOME/.dotnet"
+export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$PATH"
+# Lets OpenSSL clients trust the ASP.NET Core dev certificate (dotnet dev-certs https --trust)
+export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"
 export EDITOR=vim
 export VISUAL=vim
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
