@@ -1,0 +1,10 @@
+[Unit]
+Description=Balanced power profile when plugged in, power-saver on battery
+After=power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'if grep -q 1 /sys/class/power_supply/ACAD/online; then powerprofilesctl set balanced; else powerprofilesctl set power-saver; fi'
+
+[Install]
+WantedBy=graphical.target

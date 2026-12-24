@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# bootstrap: turn a fresh Arch install into this system. Safe to run again after a failure.
+#
+# On a new machine, as a normal user with sudo:
+#   bash <(curl -fsSL https://raw.githubusercontent.com/francisco3ferraz/dotfiles/main/.local/bin/bootstrap)
+set -euo pipefail
+
+dot() { git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"; }
+
+sudo pacman -Syu --needed git base-devel
+
+if [[ ! -d ~/.dotfiles ]]; then
+    git clone --bare https://github.com/francisco3ferraz/dotfiles.git ~/.dotfiles
+    dot config status.showUntrackedFiles no
+    dot config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+    dot fetch origin
+    dot branch --set-upstream-to=origin/main main
+    dot remote set-url origin git@github.com:francisco3ferraz/dotfiles.git
+    # Replaces the default .bashrc and .bash_profile that every new user gets
+    dot checkout --force main
+fi
+
+# pacman.conf comes first so the installs below already use it
+sudo cp -r ~/.config/system/etc/. /etc/
+
+mapfile -t native <~/.config/packages/native.txt
+sudo pacman -S --needed "${native[@]}"
+
+if ! command -v paru >/dev/null; then
+    build=$(mktemp -d)
+    git clone https://aur.archlinux.org/paru.git "$build"
+    (cd "$build" && makepkg -si)
+fi
+mapfile -t aur <~/.config/packages/aur.txt
+paru -S --needed "${aur[@]}"
+
+sudo usermod -aG docker,uucp "$USER"
+sudo systemctl daemon-reload
+sudo systemctl enable ly@tty1 NetworkManager bluetooth ufw docker.socket systemd-timesyncd \
+    power-profiles-daemon power-profile autorandr autorandr-lid-listener \
+    fstrim.timer paccache.timer reflector.timer
+systemctl --user enable ssh-agent.socket
+sudo ufw --force enable
+mise install
+
+cat <<'EOF'
+
+Done. Still to do by hand:
+  1. Restore ~/.ssh and your other files from a backup.
+  2. git clone git@github.com:francisco3ferraz/nvim.git ~/.config/nvim
+  3. Add a wallpaper at ~/pictures/wallpapers/current
+  4. Reboot.
+EOF

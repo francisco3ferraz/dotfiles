@@ -1,0 +1,1 @@
+ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="ACAD", RUN+="/usr/bin/systemctl start --no-block power-profile.service"
