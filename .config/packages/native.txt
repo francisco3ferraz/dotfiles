@@ -28,9 +28,7 @@ golangci-lint
 gst-plugin-pipewire
 htop
 i3-wm
-i3blocks
 i3lock
-i3status
 imagemagick
 jq
 kitty
