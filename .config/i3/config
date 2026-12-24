@@ -4,7 +4,7 @@
 set $mod Mod4
 set $term kitty
 set $browser firefox
-set $editor kitty -e vim
+set $editor zeditor
 
 font pango:JetBrainsMono Nerd Font 9
 
@@ -62,6 +62,7 @@ bindsym $mod+Shift+d      exec --no-startup-id rofi -show run
 bindsym $mod+Tab          exec --no-startup-id rofi -show window
 bindsym $mod+b            exec $browser
 bindsym $mod+c            exec $editor
+bindsym $mod+o            exec --no-startup-id ~/.local/bin/project-menu
 bindsym $mod+z            exec --no-startup-id pkill -USR1 -x redshift
 bindsym $mod+p            exec --no-startup-id ~/.local/bin/display-setup
 bindsym $mod+Shift+a      exec --no-startup-id pavucontrol

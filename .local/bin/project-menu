@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# project-menu: pick a folder in ~/projects and open it in Zed, with a terminal beside it, on its own workspace.
+# Picking a project that is already open jumps to its workspace. Alt+Enter also starts its Docker containers.
+set -euo pipefail
+
+status=0
+project=$(find ~/projects -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort |
+    rofi -dmenu -i -no-custom -p project -kb-custom-1 Alt+Return \
+        -theme-str 'entry { placeholder: "Alt+Enter starts Docker too"; }') || status=$?
+# rofi exits with 10 for kb-custom-1 and 1 when cancelled
+(( status == 0 || status == 10 )) || exit 0
+
+dir=~/projects/$project
+workspaces=$(i3-msg -t get_workspaces)
+
+open=$(jq -r --arg suffix ":$project" '.[].name | select(endswith($suffix))' <<<"$workspaces")
+if [[ -n $open ]]; then
+    i3-msg -q "workspace \"$open\""
+    (( status == 0 )) || kitty --directory "$dir" bash -c 'docker compose up -d; exec bash'
+    exit
+fi
+
+# Workspace 9 belongs to the laptop screen
+number=$(jq -r '[1,2,3,4,5,6,7,8,10] - map(.num) | first // empty' <<<"$workspaces")
+if [[ -z $number ]]; then
+    notify-send "No free workspace for $project"
+    exit 1
+fi
+workspace=$number:$project
+i3-msg -q "workspace \"$workspace\""
+
+# Windows are opened one at a time so Zed always ends up on the left
+wait_for() {
+    for _ in {1..100}; do
+        i3-msg -t get_tree | jq -e --arg ws "$workspace" --arg class "$1" \
+            '.. | objects | select(.type == "workspace" and .name == $ws) | .. | objects | select(.window_properties?.class? == $class)' \
+            >/dev/null && return
+        sleep 0.1
+    done
+    notify-send "$1 did not open for $project"
+    exit 1
+}
+
+zeditor --new "$dir"
+wait_for dev.zed.Zed
+if (( status == 10 )); then
+    kitty --directory "$dir" bash -c 'docker compose up -d; exec bash' &
+else
+    kitty --directory "$dir" &
+fi
+wait_for kitty
+i3-msg -q "[workspace=\"^$workspace\$\" class=\"^kitty\$\"] resize set width 35 ppt; [workspace=\"^$workspace\$\" class=\"^dev.zed.Zed\$\"] focus"
