@@ -79,7 +79,6 @@ rsync
 smartmontools
 socat
 sof-firmware
-speech-dispatcher
 starship
 sudo
 timeshift
