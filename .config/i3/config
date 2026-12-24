@@ -49,7 +49,7 @@ for_window [class="Pavucontrol"]   floating enable
 exec --no-startup-id xrdb -merge ~/.Xresources
 exec --no-startup-id ~/.local/bin/display-setup
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork --color=000000
+exec --no-startup-id xss-lock --transfer-sleep-lock -- ~/.local/bin/auto-lock
 exec --no-startup-id picom
 exec --no-startup-id dunst
 exec --no-startup-id redshift
@@ -186,7 +186,7 @@ bindsym $mod+r mode "resize"
 
 set $system (l)ock  (e)xit  (s)uspend  (r)eboot  (p)oweroff
 mode "$system" {
-        bindsym l exec --no-startup-id loginctl lock-session, mode "default"
+        bindsym l exec --no-startup-id i3lock --color=000000, mode "default"
         bindsym e exec --no-startup-id i3-msg exit, mode "default"
         bindsym s exec --no-startup-id systemctl suspend, mode "default"
         bindsym r exec --no-startup-id systemctl reboot, mode "default"
@@ -195,7 +195,8 @@ mode "$system" {
         bindsym Escape mode "default"
 }
 bindsym $mod+Shift+e mode "$system"
-bindsym $mod+Escape  exec --no-startup-id loginctl lock-session
+# Manual locks call i3lock directly: auto-lock would ignore them while plugged in.
+bindsym $mod+Escape  exec --no-startup-id i3lock --color=000000
 
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
